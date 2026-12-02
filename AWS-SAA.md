@@ -1352,7 +1352,7 @@ Deployment Opt:
 ## SNS + SQS: Fan Out Pattern
 
 - SQS qua subscribers, not bounded by region
-- Allow SNS write on SQS policy
+- SQS policy: SNS allow write 
 - FIFO opt: same as SQS
 
 ## Subscription Filter Policy
