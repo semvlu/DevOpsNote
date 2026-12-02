@@ -108,3 +108,7 @@ wget <url>
 which <cmd>
 # locate executable file asso. w/ a given command name, e.g. ls, cronitor.
 # for: delete undesirable CLI downloaded
+
+# Substitute word if parameter is unset or null (empty string) or empty ("").
+echo ${parameter:-word}
+echo "${GPU_MEMORY_UTILIZATION:-0.1}" # 0.11
