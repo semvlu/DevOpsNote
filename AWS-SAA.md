@@ -1362,7 +1362,7 @@ Deployment Opt:
 
 # Kinesis Data Streams
 
-- Retention Max 365 days
+- Retention: Max 365 days
 - Data Max 10 MiB
 - Partition key: ordering
 - Can Replay (reprocess) data by consumer
