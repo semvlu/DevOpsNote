@@ -1970,7 +1970,7 @@ iam_role 'arn:aws:iam::123456789012:role/MyRedshiftRole';
 | Data Seq Unit | Shard                                                    | Topic w/ Partition (mapping)     |
 | Data Seq Op   | Split (Hot) / Merge (Cold)                               | Add Partition only               |
 | Security      | TLS                                                      | PLAINTEXT / TLS                  |
-| KMS Enc       | ✅                                                        | ✅                                |
+| KMS Enc       | ✅                                                        | ✅                               |
 | Consumer      | Managed Apache Flink, Glue, Lambda, EC2, ECS, EKS        |                                  |
 
 # Big Data Ingestion Pipeline
@@ -2807,7 +2807,7 @@ Hosted Connection: 50 Mbps - 25 Gbps
 - Allow pkt FW over multi best path
 - Multi S2S VPN: incr BW to AWS
 - On-prem Router / Firewall -> S2S VPNs -> TGW -> VPCs
-- 1 S2S VPN - TGW conn util 2 tunnels, cf. S2S VPN: 2 tunnels, util 1, 1 for failover
+- 1 S2S VPN - TGW conn util 2 tunnels, cf. S2S VPN: 2 tunnels, 1 active; 1 standby
 - VPN -> VGW: 1.25 Gbps; VPN -> TGW: 2.5 Gbps (1x, ECMP), more VPN, more thruput
 
 ## Traffic Mirroring
