@@ -526,6 +526,7 @@ ASG auto forecast and schedule scaling
 - Auto storage incr: 10GB, Max 256TB
 - Max 15 RR, <10ms replica lag
 - $: +20% vs. RDS
+- Failover: flip CNAME, if ∃ Aurora RR
 
 ## Aurora DSQL
 
