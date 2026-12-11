@@ -672,7 +672,7 @@ ASG auto forecast and schedule scaling
 - Record Types
   - A: hostname to IPv4
   - AAAA: hostname to IPv6
-  - CNAME: hostname to another hostname. Not allowed for top node of a DNS ns, e.g. ❌ `example.com` ✅ `www.example.com`
+  - CNAME: hostname to another hostname. Not allowed for top node (zone apex) of a DNS ns, e.g. ❌ `example.com` ✅ `www.example.com`
   - NS: name servers for the hosted zone
 
 ## Hosted Zone
