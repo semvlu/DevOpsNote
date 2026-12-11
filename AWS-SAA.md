@@ -708,7 +708,7 @@ Alias
 
 ### Weighted
 
-- Control % of requests that go to each resource, ~ rolling a dice
+- Control % of requests that go to each resource, each req is indep event (~ rolling a dice)
 - DNS records w/ the same name (app.example.com) and type (A/AAAA)
 - Scenario: LB across regions 
 - Weight: 0 to stop sending request to a resource
