@@ -1,4 +1,4 @@
-# EntraID SAML Authn Enabling for Human Admin
+# Entra SAML Authn Enabling for Human Admin
 ## Create Security Group & add members: *Object ID*
 1. Groups -> New group -> Security
 
