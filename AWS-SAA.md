@@ -305,7 +305,7 @@ Attr:
 
 - Network drive to attach to EC2 inst.
 - Bound to AZ
-- Move across AZ or Region: take snapshot
+- Move across AZ / Region: take snapshot
 
 ## Snapshots
 
@@ -747,7 +747,7 @@ Alias
 
 ### Multi-Value
 
-- 1+ records, same name, diff. val
+- 1+ records, same name, diff val
 - Routing to multi resources
 - Route 53 returns multi val / resources
 - Max 8 healthy records returned 
@@ -1297,7 +1297,7 @@ Deployment Opt:
 
 - Bi-dir data sync
 - On-prem/other cloud <-> AWS: agent
-- AWS <-> AWS: no agent, *b/w diff. storage services*
+- AWS <-> AWS: no agent, *b/w diff storage services*
 - S3 (all storage classes), EFS, FSX
 - Schedule: hr, day, week
 - Data migration
@@ -2351,7 +2351,7 @@ cat FileDec.base64 | base64 -d > FileDec.txt
 
 ## Multi-Region Key
 
-- Identical KMS key in diff. regions
+- Identical KMS key in diff regions
 - ARN: same except region
   - `arn:aws:kms:<region-1>:<account-id>:key/mrk-id`
   - `arn:aws:kms:<region-2>:<account-id>:key/mrk-id`
@@ -2628,7 +2628,7 @@ Advanced:
 - Cannot used by EC2 w/in its Subnet, only from other subnets
 - Private Subnet -> NATGW -> IGW
 - BW: 5-100 Gbps
-- Multi NATGW in diff. AZ for fault-tolerance, no cross-AZ failover
+- Multi NATGW in diff AZ for fault-tolerance, no cross-AZ failover
 
 ### RNAT: Regional NAT Gateway
 
@@ -2645,7 +2645,7 @@ Advanced:
 - Attach EIP 
 - Route Table: 0.0.0.0/0 -> NAT inst
 - AMI avail
-- Not HA -> create ASG in diff. AZ, resilient user-data
+- Not HA -> create ASG in diff AZ, resilient user-data
 - SG:
   - Inbound: HTTP/HTTPS, Source: Private Subnets
   - Inbound: ICMP, Source: Private Subnets
