@@ -478,7 +478,7 @@ ASG auto forecast and schedule scaling
 - Support: Postgres, MySQL, MariaDB, Oracle, MS SQL, IBM DB2, Aurora
 - Cont. backup and restore to spec timestamp (PITR)
 - DR: Multi-AZ 
-- Not accessible via SSH
+- ❌ SSH acc
 
 ## Storage Auto Scaling
 
