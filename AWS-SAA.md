@@ -731,7 +731,7 @@ Alias
 ### Geolocation
 
 - Routing based on client loc by Continent, Country
-- Spec "Default" in case there's no match
+- Spec "Default" in case il y a no match
 
 ### Geoproximity
 
@@ -1198,7 +1198,7 @@ SG Setup
 - Util AWS internal network to route to app
 - 2 Anycast IP for the app
 - Endpoint Groups: add region
-- Endpoints: EIP, EC2, ALB, ELB (public & private)
+- Endpoints: EIP, EC2, ALB, NLB (public & private)
 - Health check + failover
 - AWS Shield: DDoS protect
 
