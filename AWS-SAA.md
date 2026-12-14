@@ -1106,7 +1106,7 @@ CORS Headers: `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`
 
 - S3 logs stored in another S3
 - Logging bucket in the same region
-- Do NOT set the monitored and logging bucket as the same
+- ❌ Set the monitored and logging bucket as the same
 - Practice: Bucket > Properties > Server access logging
 
 ## Pre-Signed URL
@@ -1127,7 +1127,7 @@ CORS Headers: `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`
 
 ## Object Lock
 
-- Enable Versioning
+- Pre: Versioning ✅
 - Block an obj ver delete for a period
 - Retention mode:
   - Compliance: nobody can change/delete obj ver, mode not changable, retention cannot be shortened.
@@ -1401,7 +1401,7 @@ On-demand:
 # ECS
 
 - ECR: Elastic Container Registry
-- Group of Docker container on AWS = ECS task, ~ K8s Pod
+- ECS Task: group of Docker containers on AWS, ~ K8s Pod
 - Task Role: IAM role to make API requests to AWS services, def in *Task definition*
 - Integration: ALB (recom), NLB
 - Volume: EFS
@@ -1624,7 +1624,7 @@ cf. Auto Scaling Group (ASG) > Scaling Policy
 
 ## Global Tables
 
-- Lo-latency acc. in multi-regions
+- Lo-latency acc. in multi-region
 - Active-active pattern: R/W in any region 
 - Pre: DynamoDB Streams
 
@@ -1809,7 +1809,7 @@ LOCATION 's3://target-bucket/prefix/';
 
 ## Optimisation
 
-- Columnar data: scan -, $ - -> Parquet or ORC
+- Columnar data (Parquet or ORC): scan -, $ -
 - Glue: convert to Parquet, ORC
 - Compress data for small retrieval
 - Partition datasets in S3: easy query: `s3://my-bucket/pathToTable/<PARTITION_COLUMN_NAME>=<VALUE>/<PARTITION_COLUMN_NAME>=<VALUE>/...` 
@@ -1948,7 +1948,7 @@ iam_role 'arn:aws:iam::123456789012:role/MyRedshiftRole';
 - Framework for data stream proc
 - AWS: provision comp resource, parallel comp, autoscaling, app backup (checkpoint, snapshot)
 - Data src: Kinesis, MSK
-- *❌ support: Data Firehose*
+- *❌ Support: Data Firehose*
 
 # MWAA: Managed Workflows for Apache Airflow
 
@@ -2278,7 +2278,7 @@ Status check:
 ## Data Event
 
 - CloudTrail does NOT log (default)
-- S3 obj lvl activity: GetObject, DeleteObject, PutObject
+- S3 obj lvl activity: `GetObject`, `DeleteObject`, `PutObject`
 - Lambda: Invoke API
 
 ## CloudTrail Insights Event
@@ -2302,7 +2302,7 @@ Status check:
 # KMS: Key Management Service
 
 - Encryption key mgmt
-- Integrated w/ IAM for auth
+- Integration: IAM for auth
 - Symmetric: AWS services - KMS
 - Asymmetric: public key downloadable
 
@@ -2324,24 +2324,24 @@ Enc & Dec w/ CLI
 
 ```sh
 # 1. Enc
-aws kms encrypt --key-id alias/<alias> --plaintext fileb://SecretFile.txt \
+aws kms encrypt --key-id alias/<alias> --plaintext fileb://<filename> \
 --output text \
 --query CiphertextBlob  \
---region eu-west-2 > SecretFileEnc.base64
+--region eu-west-2 > <enc_filename>.base64
 
 # --key-id: arn or alias
 
 # base64 decode
-cat SecretFileEnc.base64 | base64 -d > SecretFileEnc
+cat <enc_filename>.base64 | base64 -d > <enc_filename>
 
 # 2. Dec
-aws kms decrypt --ciphertext-blob fileb://SecretFileEnc \
+aws kms decrypt --ciphertext-blob fileb://<enc_filename> \
 --output text \
 --query Plaintext \
---region eu-west-2 > FileDec.base64  
+--region eu-west-2 > <dec_filename>.base64  
 
 # base64 decode
-cat FileDec.base64 | base64 -d > FileDec.txt
+cat <dec_filename>.base64 | base64 -d > <dec_filename>
 ```
 
 ## Key Policy
@@ -2441,7 +2441,7 @@ aws ssm get-parameters-by-path --path /path/to/param --recursive
 
 ## Import Public Cert
 
-- ❌ auto renewal
+- ❌ Auto renewal
 - ACM sends daily expiration event 45 days (default) before expiry
 - AWS Config rule (alt): `acm-certificate-expiration-check`
 
