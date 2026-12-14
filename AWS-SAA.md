@@ -137,7 +137,7 @@ Deny (explicit Deny) -> Org SCP -> Resource-based -> Identity-based -> IAM Permi
 
 - AWS Managed Microsoft AD: estab *trust* conn w/ on-prem AD to share directories, MFA support 
 - AD Connector: directory GW (proxy), redir to on-prem AD, MFA support
-- Simple AD: Cannot join on-prem AD
+- Simple AD: ❌ join on-prem AD
 - Integration: IAM Identity Center (2-way trust)
 
 ## Control Tower
@@ -1901,7 +1901,7 @@ iam_role 'arn:aws:iam::123456789012:role/MyRedshiftRole';
 - SPICE engine: in-mem comp if using data import
 - Column-Level Security (CLS)(Enterprise ver): prevent some clmns disp to some users
 
-## Data Sources
+## Data Source
 
 - AWS Services: RDS, Aurora, Redshift, Athena, S3, OpenSearch, Timestream
 - Import (SPICE): CSV, JSON, TSV, XLSX, ELF, CLF
@@ -2625,10 +2625,10 @@ Advanced:
 - Attach EIP
 - Route Table: 0.0.0.0/0 -> NATGW
 - No SG
-- Cannot used by EC2 w/in its Subnet, only from other subnets
+- ❌ Used by EC2 w/in its Subnet, only from other subnets
 - Private Subnet -> NATGW -> IGW
 - BW: 5-100 Gbps
-- Multi NATGW in diff AZ for fault-tolerance, no cross-AZ failover
+- Multi NATGW in diff AZ for fault-tolerance, ❌ cross-AZ failover
 
 ### RNAT: Regional NAT Gateway
 
@@ -2814,7 +2814,7 @@ Hosted Connection: 50 Mbps - 25 Gbps
 ## Traffic Mirroring
 
 - Capture & inspect VPC traffic
-- Read-only, cannot block & filtre
+- Read-only, ❌ block & filtre
 - Send to Security Appliance
 - From (Source): ENI, To (Target): ENI / NLB
 - Capture all or interested pkt
@@ -2956,13 +2956,13 @@ Hosted Connection: 50 Mbps - 25 Gbps
 # AWS Backup
 
 - Mng & automate backups
-- Support: EC2, EBS, EFS, FSx (Lustre, Win) S3, RDS, Aurora, DynamoDB, DocumentDB, Neptune, Storage GW
+- Support: EC2, EBS, EFS, FSx (Lustre, Win), S3, RDS, Aurora, DynamoDB, DocumentDB, Neptune, Storage GW
 - Cross-Region & Account backup
 - PITR (supported services)
 - On-demand / Schedule
 - Tag-based backup 
 - Backup Plan: freq, window, transition to Cold Storage, retention
-- Backup Vault Lock: enforce WORM, defend against inadvertent/malicious delete, updates qui shorten/alter retention. Root user cannot delete backups
+- Backup Vault Lock: enforce WORM, defend against inadvertent/malicious delete, updates qui shorten/alter retention. Root user ❌ delete backups
 
 # Application Discovery Service
 
@@ -3152,7 +3152,7 @@ Hosted Connection: 50 Mbps - 25 Gbps
 
 - Batch proc at scale
 - Dynamic launch EC2 / Spot inst
-- Submit/shcedule batch jobs, AWS Batch handles rest
+- Submit / Schedule batch jobs, AWS Batch handles rest
 - Docker image qua Batch job
 - Run on ECS, EKS, Fargate
 
